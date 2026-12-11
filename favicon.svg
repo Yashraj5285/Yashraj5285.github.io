@@ -1,0 +1,5 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64">
+  <polygon points="32,2 60,17 60,47 32,62 4,47 4,17" fill="#060c0a" stroke="#10b981" stroke-width="4"/>
+  <text x="32" y="40" text-anchor="middle" font-family="monospace" font-weight="900" font-size="25" fill="#10b981" letter-spacing="-1">YR</text>
+  <rect x="22" y="46" width="20" height="3.5" rx="1.5" fill="#f59e0b"/>
+</svg>
