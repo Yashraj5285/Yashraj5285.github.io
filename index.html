@@ -158,7 +158,7 @@
 
   <nav class="navbar">
     <div class="container nav-inner">
-      <div class="brand"><span class="pulse-dot"></span><span>YASH_LOG // v4.0</span></div>
+      <div class="brand"><span class="pulse-dot"></span><span>YASH_LOG // v4.5</span></div>
       <div class="nav-links">
         <a href="#builds">Builds</a>
         <a href="#skills">Matrix</a>
@@ -197,7 +197,7 @@
           <span class="pill emerald">AI APPLICATION</span>
           <a href="https://https://github.com/Lore-Guard" target="_blank" class="ext-link">Source Code ↗</a>
         </div>
-        <h3>Lore-Guard</h3>
+        <h3 data-cat="ai">Lore-Guard</h3>
         <p>An AI-powered screenplay co-writer and story continuity checker designed to keep complex narratives consistent and catch plot contradictions automatically.</p>
         <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span></div>
       </div>
@@ -206,7 +206,7 @@
           <span class="pill cyan">CORE SYSTEMS</span>
           <a href="https://https://github.com/Programming" target="_blank" class="ext-link">Source Code ↗</a>
         </div>
-        <h3>Programming &amp; Algorithms</h3>
+        <h3 data-cat="sys">Programming &amp; Algorithms</h3>
         <p>A structured repository tracking foundational problem-solving, data structures, and core programming implementations written in C.</p>
         <div class="tags"><span>C</span><span>Algorithms</span><span>Git</span></div>
       </div>
@@ -416,6 +416,15 @@ if (emailBtn) {
     const oldText = emailBtn.textContent;
     emailBtn.textContent = 'Copied to Clipboard ✓';
     setTimeout(() => { emailBtn.textContent = oldText; }, 2000);
+  });
+}
+</script>
+<script>
+function filterCards(cat) {
+  document.querySelectorAll('#builds .card').forEach(card => {
+    const h3 = card.querySelector('h3');
+    const c = h3 ? h3.getAttribute('data-cat') : 'all';
+    card.style.display = (cat === 'all' || c === cat) ? 'block' : 'none';
   });
 }
 </script>
