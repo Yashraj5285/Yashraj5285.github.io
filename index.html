@@ -357,3 +357,60 @@ document.querySelectorAll("a, button, .card").forEach(el => {
   el.addEventListener("click", () => beep(1040, 0.05));
 });
 </script>
+<style>
+@media (pointer: fine) {
+  body, a, button { cursor: none !important; }
+  #hud-dot {
+    position: fixed; width: 6px; height: 6px;
+    background: #10b981; border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px #10b981;
+  }
+  #hud-reticle {
+    position: fixed; width: 34px; height: 34px;
+    border: 1.5px solid rgba(16, 185, 129, 0.65);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, border-color 0.2s, transform 0.2s ease-out;
+  }
+  #hud-reticle::before, #hud-reticle::after {
+    content: ""; position: absolute; background: rgba(16, 185, 129, 0.8);
+  }
+  #hud-reticle::before { top: -4px; bottom: -4px; left: 50%; width: 1px; transform: translateX(-50%); }
+  #hud-reticle::after { left: -4px; right: -4px; top: 50%; height: 1px; transform: translateY(-50%); }
+  #hud-reticle.locked {
+    width: 44px; height: 44px;
+    border-color: #f59e0b;
+    border-style: dashed;
+    transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.35);
+  }
+  #hud-reticle.locked::before, #hud-reticle.locked::after { background: #f59e0b; }
+}
+</style>
+<div id="hud-dot"></div>
+<div id="hud-reticle"></div>
+<script>
+const dot = document.getElementById("hud-dot");
+const ret = document.getElementById("hud-reticle");
+let mx = -100, my = -100, rx = -100, ry = -100;
+
+document.addEventListener("mousemove", e => {
+  mx = e.clientX; my = e.clientY;
+  if (dot) { dot.style.left = mx + "px"; dot.style.top = my + "px"; }
+});
+
+function trackReticle() {
+  rx += (mx - rx) * 0.22;
+  ry += (my - ry) * 0.22;
+  if (ret) { ret.style.left = rx + "px"; ret.style.top = ry + "px"; }
+  requestAnimationFrame(trackReticle);
+}
+trackReticle();
+
+document.querySelectorAll("a, button, .card, input").forEach(el => {
+  el.addEventListener("mouseenter", () => ret && ret.classList.add("locked"));
+  el.addEventListener("mouseleave", () => ret && ret.classList.remove("locked"));
+});
+</script>
