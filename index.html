@@ -2,18 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Yash Raj // Vibrant Mission Control</title>
+<title>Yash Raj // Tactical Command Log</title>
 <style>
 :root{
-  --bg:#06040f;
-  --card:rgba(18,14,38,0.72);
-  --bdr:rgba(255,255,255,0.12);
-  --cyan:#00f5d4;
-  --pink:#ff2a85;
-  --violet:#9b5de5;
-  --amber:#fee440;
-  --txt:#ffffff;
-  --mut:#b8b5d0;
+  --bg:#040706;
+  --card:rgba(10,18,15,0.8);
+  --bdr:rgba(16,185,129,0.25);
+  --em:#10b981;
+  --am:#f59e0b;
+  --cy:#06b6d4;
+  --txt:#ecfdf5;
+  --mut:#94a3b8;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -22,201 +21,194 @@ body{
   font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
   line-height:1.6;overflow-x:hidden;
 }
-/* Vibrant Animated Neon Orbs */
-.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-3;opacity:.55;animation:drift 14s ease-in-out infinite alternate}
-.o1{width:460px;height:460px;background:#ff2a85;top:-80px;left:-100px}
-.o2{width:520px;height:520px;background:#00f5d4;bottom:-120px;right:-100px;animation-delay:-5s}
-.o3{width:420px;height:420px;background:#9b5de5;top:38%;left:45%;animation-delay:-9s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,-35px) scale(1.15)}}
-
+body::before{
+  content:"";position:fixed;inset:0;z-index:-3;
+  background-size:44px 44px;
+  background-image:
+    linear-gradient(to right,rgba(16,185,129,.07) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(16,185,129,.07) 1px,transparent 1px);
+  mask-image:radial-gradient(circle at center,black 55%,transparent 95%);
+}
 canvas{position:fixed;inset:0;z-index:-2;pointer-events:none}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* Navbar */
-nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(6,4,15,.78);border-bottom:1px solid var(--bdr)}
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(4,7,6,.86);border-bottom:1px solid var(--bdr)}
 .nav-in{display:flex;justify-content:space-between;align-items:center;height:66px}
-.brand{display:flex;align-items:center;gap:10px;font-family:monospace;font-weight:800;font-size:15px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pls 1.5s infinite}
+.brand{display:flex;align-items:center;gap:10px;font-family:monospace;font-weight:800;font-size:14px;color:var(--em);letter-spacing:1.2px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--em);box-shadow:0 0 12px var(--em);animation:pls 1.6s infinite}
 @keyframes pls{50%{opacity:.3;transform:scale(1.4)}}
-.links{display:flex;align-items:center;gap:20px}
-.links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;transition:.2s}.links a:hover{color:var(--cyan)}
-.clock{font-family:monospace;font-size:12px;color:var(--amber);background:rgba(254,228,64,.12);padding:4px 10px;border-radius:6px;border:1px solid rgba(254,228,64,.3)}
-.cli{background:linear-gradient(135deg,rgba(0,245,212,.18),rgba(255,42,133,.18));border:1px solid var(--cyan);color:#fff;font-family:monospace;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.2s}
-.cli:hover{background:var(--cyan);color:#06040f;box-shadow:0 0 20px var(--cyan)}
+.links{display:flex;align-items:center;gap:18px}
+.links a{color:var(--mut);text-decoration:none;font-family:monospace;font-size:13px;transition:.2s}.links a:hover{color:var(--em)}
+.hud-tag{font-family:monospace;font-size:11px;color:var(--am);background:rgba(245,158,11,.12);padding:4px 9px;border-radius:4px;border:1px solid rgba(245,158,11,.35)}
+.cli{background:rgba(16,185,129,.12);border:1px solid var(--em);color:var(--em);font-family:monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;cursor:pointer;transition:.2s}
+.cli:hover{background:var(--em);color:#040706}
 
-/* Hero */
-.hero{padding:90px 24px 60px}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;background:rgba(255,42,133,.14);border:1px solid rgba(255,42,133,.45);color:#ff7eb6;font-family:monospace;font-size:12px;font-weight:700;margin-bottom:24px;animation:flt 3.5s ease-in-out infinite}
-@keyframes flt{50%{transform:translateY(-6px)}}
-h1{font-size:clamp(2.8rem,6.5vw,4.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:20px}
-.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--amber));background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
-@keyframes shine{to{background-position:250% center}}
-.sub{font-size:1.18rem;color:var(--mut);max-width:660px;margin-bottom:32px}
-#typed{color:var(--cyan);font-weight:700;border-right:2px solid var(--pink);padding-right:5px}
+.hero{padding:85px 24px 55px}
+.coords{font-family:monospace;font-size:11px;color:var(--am);letter-spacing:2px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:6px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);color:var(--em);font-family:monospace;font-size:12px;font-weight:700;margin-bottom:22px}
+h1{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:18px}
+.grad{background:linear-gradient(90deg,var(--em),var(--cy),var(--am));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:1.15rem;color:var(--mut);max-width:680px;margin-bottom:30px}
+#typed{color:var(--am);font-weight:700;border-right:2px solid var(--em);padding-right:5px}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn1{background:linear-gradient(135deg,var(--cyan),#00bbf9);color:#06040f;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px;box-shadow:0 0 26px rgba(0,245,212,.45);transition:.25s;font-size:14px}
-.btn1:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 38px rgba(0,245,212,.75)}
-.btn2{background:var(--card);border:1px solid rgba(255,42,133,.45);color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px;backdrop-filter:blur(10px);transition:.25s;font-size:14px}
-.btn2:hover{background:rgba(255,42,133,.18);border-color:var(--pink);transform:translateY(-3px);box-shadow:0 0 26px rgba(255,42,133,.4)}
+.btn1{background:linear-gradient(135deg,var(--em),#059669);color:#030712;font-weight:800;font-family:monospace;text-decoration:none;padding:13px 24px;border-radius:8px;box-shadow:0 0 22px rgba(16,185,129,.35);transition:.2s;font-size:13px}
+.btn1:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(16,185,129,.6)}
+.btn2{background:var(--card);border:1px solid var(--bdr);color:#fff;font-weight:700;font-family:monospace;text-decoration:none;padding:13px 22px;border-radius:8px;transition:.2s;font-size:13px}
+.btn2:hover{border-color:var(--am);color:var(--am);transform:translateY(-2px)}
 
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:44px}
-.scard{background:var(--card);border:1px solid var(--bdr);padding:24px;border-radius:16px;backdrop-filter:blur(12px);transition:.25s}
-.scard:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.snum{font-family:monospace;font-size:2.2rem;font-weight:900}
-.c1{color:var(--cyan)}.c2{color:var(--pink)}.c3{color:var(--amber)}.c4{color:var(--violet)}
-.slbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:44px}
+.scard{background:var(--card);border:1px solid var(--bdr);border-left:3px solid var(--em);padding:20px;border-radius:10px;backdrop-filter:blur(10px)}
+.scard.am{border-left-color:var(--am)}
+.snum{font-family:monospace;font-size:2rem;font-weight:900;color:#fff}
+.snum.em{color:var(--em)}.snum.am{color:var(--am)}.snum.cy{color:var(--cy)}
+.slbl{font-family:monospace;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px}
 
-/* Sections & Cards */
-.sec{padding:70px 24px;border-top:1px solid var(--bdr)}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:32px}
-.tag{font-family:monospace;font-size:12px;color:var(--pink);letter-spacing:2px;font-weight:700;margin-bottom:6px}
-h2{font-size:2.1rem;font-weight:900}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:28px;backdrop-filter:blur(14px);transition:transform .15s,border-color .3s,box-shadow .3s}
-.card:hover{border-color:var(--cyan);box-shadow:0 14px 36px rgba(0,245,212,.22)}
-.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.pill{font-family:monospace;font-size:11px;font-weight:700;padding:4px 11px;border-radius:6px;background:rgba(0,245,212,.14);color:var(--cyan);border:1px solid rgba(0,245,212,.35)}
-.pill.pk{background:rgba(255,42,133,.14);color:#ff7eb6;border-color:rgba(255,42,133,.35)}
-.pill.am{background:rgba(254,228,64,.14);color:var(--amber);border-color:rgba(254,228,64,.35)}
-.ext{font-family:monospace;font-size:12px;font-weight:700;color:var(--mut);text-decoration:none;transition:.2s}.ext:hover{color:var(--cyan)}
-.card h3{font-size:1.4rem;margin-bottom:10px}
-.card p{color:var(--mut);font-size:.95rem;margin-bottom:20px}
+.sec{padding:68px 24px;border-top:1px solid var(--bdr)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}
+.tag{font-family:monospace;font-size:12px;color:var(--am);letter-spacing:2px;font-weight:700;margin-bottom:6px}
+h2{font-size:2rem;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:26px;backdrop-filter:blur(12px);transition:transform .15s,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--em);box-shadow:0 12px 32px rgba(16,185,129,.16)}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{font-family:monospace;font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;background:rgba(16,185,129,.12);color:var(--em);border:1px solid rgba(16,185,129,.35)}
+.pill.am{background:rgba(245,158,11,.12);color:var(--am);border:1px solid rgba(245,158,11,.35)}
+.pill.cy{background:rgba(6,182,212,.12);color:var(--cy);border-color:rgba(6,182,212,.35)}
+.ext{font-family:monospace;font-size:12px;font-weight:700;color:var(--mut);text-decoration:none}.ext:hover{color:var(--em)}
+.card h3{font-size:1.35rem;margin-bottom:10px}
+.card p{color:var(--mut);font-size:.95rem;margin-bottom:18px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-family:monospace;font-size:12px;font-weight:600;background:rgba(155,93,229,.18);border:1px solid rgba(155,93,229,.35);color:#e0c3fc;padding:4px 10px;border-radius:7px}
-.card h4{font-family:monospace;font-size:13px;margin-bottom:14px;color:var(--cyan)}
-.card ul{list-style:none;color:#e4e4e7;font-size:.95rem}.card li{margin-bottom:8px}
+.tags span{font-family:monospace;font-size:11px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#a7f3d0;padding:4px 9px;border-radius:5px}
+.card h4{font-family:monospace;font-size:13px;margin-bottom:12px;color:var(--em)}
+.card ul{list-style:none;color:#cbd5e1;font-size:.94rem}.card li{margin-bottom:8px}
 
-/* CTA & Terminal */
-.cta{background:linear-gradient(135deg,rgba(255,42,133,.16),rgba(0,245,212,.12),rgba(18,14,38,.9));border:1px solid rgba(255,42,133,.4);border-radius:24px;padding:52px 28px;text-align:center}
-.cta h2{margin-bottom:12px}.cta p{color:var(--mut);max-width:520px;margin:0 auto 28px}.cta .btns{justify-content:center}
-.copy{text-align:center;font-family:monospace;font-size:12px;color:#71717a;margin-top:36px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(6,4,15,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.cta{background:linear-gradient(145deg,rgba(16,185,129,.1),rgba(10,18,15,.92));border:1px solid rgba(16,185,129,.35);border-radius:18px;padding:48px 28px;text-align:center}
+.cta h2{margin-bottom:12px}.cta p{color:var(--mut);max-width:540px;margin:0 auto 28px}.cta .btns{justify-content:center}
+.copy{text-align:center;font-family:monospace;font-size:12px;color:#64748b;margin-top:34px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(4,7,6,.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
 .hide{display:none!important}
-.tbox{width:100%;max-width:540px;background:#0b081a;border:1px solid var(--cyan);border-radius:14px;overflow:hidden;box-shadow:0 0 40px rgba(0,245,212,.3)}
-.tbar{background:#140f2d;padding:10px 16px;display:flex;justify-content:space-between;font-family:monospace;font-size:12px;color:var(--cyan)}
-.tbar button{background:none;border:none;color:#fff;cursor:pointer;font-weight:700}
-.tbody{padding:16px;height:200px;overflow-y:auto;font-family:monospace;font-size:13px;display:flex;flex-direction:column;gap:8px}
-.tprompt{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--bdr);font-family:monospace;font-size:13px}
-.tprompt input{background:transparent;border:none;outline:none;color:#fff;flex:1;font-family:monospace}
+.tbox{width:100%;max-width:540px;background:#060c0a;border:1px solid var(--em);border-radius:10px;overflow:hidden;box-shadow:0 0 40px rgba(16,185,129,.25)}
+.tbar{{background:#0d1915;padding:10px 16px;display:flex;justify-content:space-between;font-family:monospace;font-size:12px;color:var(--em)}}
+.tbar button{{background:none;border:none;color:#fff;cursor:pointer;font-weight:700}}
+.tbody{{padding:16px;height:200px;overflow-y:auto;font-family:monospace;font-size:13px;display:flex;flex-direction:column;gap:8px}}
+.tprompt{{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--bdr);font-family:monospace;font-size:13px}}
+.tprompt input{{background:transparent;border:none;outline:none;color:#fff;flex:1;font-family:monospace}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-<canvas id="cv"></canvas>
+<canvas id="radar"></canvas>
 
 <nav><div class="wrap nav-in">
-  <div class="brand"><span class="dot"></span><span>YASH_LOG // NEON</span></div>
+  <div class="brand"><span class="dot"></span><span>CMD_LOG // YASH_RAJ</span></div>
   <div class="links">
-    <span id="ist" class="clock">IST --:--</span>
-    <a href="#builds">Builds</a>
-    <a href="#skills">Matrix</a>
-    <a href="#contact">Channel</a>
+    <span id="ist" class="hud-tag">IST --:--</span>
+    <a href="#ethos">Ethos</a>
+    <a href="#builds">Operations</a>
+    <a href="#skills">Arsenal</a>
+    <a href="#contact">Comms</a>
     <button onclick="tog()" class="cli">Ctrl + K</button>
   </div>
 </div></nav>
 
 <header class="wrap hero">
-  <div class="badge"><span class="dot"></span>SYSTEM ONLINE • B.TECH CSE @ TECHNO INDIA UNIVERSITY</div>
-  <h1>Hello, I am <span class="grad">Yash Raj.</span></h1>
-  <p class="sub">B.Tech Computer Science student (2026–30) &amp; PCMB graduate engineering <span id="typed">Vibrant AI &amp; Web Systems.</span></p>
+  <div class="coords">SECTOR: 22.5726° N, 88.3639° E • KOLKATA COMMAND</div>
+  <div class="badge"><span class="dot"></span>DEFENSE ASPIRANT • B.TECH CSE @ TECHNO INDIA UNIVERSITY</div>
+  <h1>Service Before Self.<br><span class="grad">Engineered with Code.</span></h1>
+  <p class="sub">I am <strong>Yash Raj</strong>—a Defense Aspirant and B.Tech Computer Science student (2026–30) combining military discipline with <span id="typed">AI &amp; Tactical Software Systems.</span></p>
   <div class="btns">
-    <a href="#builds" class="btn1">Explore Builds →</a>
-    <a href="#contact" class="btn2">Open Channel</a>
-    <a href="resume.pdf" download class="btn2" style="border-color:#00f5d4;color:#00f5d4">Download CV ↓</a>
+    <a href="#builds" class="btn1">[ EXPLORE OPERATIONS → ]</a>
+    <a href="#contact" class="btn2">[ OPEN COMMS ]</a>
   </div>
 </header>
 
 <section class="wrap stats">
-  <div class="scard"><div id="gh-repos" class="snum c1">04</div><div class="slbl">GitHub Repos</div></div>
-  <div class="scard"><div class="snum c2">97+</div><div class="slbl">LoreGuard Commits</div></div>
-  <div class="scard"><div class="snum c3">2026</div><div class="slbl">CSE Cohort (TIU)</div></div>
-  <div class="scard"><div class="snum c4">KOL</div><div class="slbl">Kolkata, India</div></div>
+  <div class="scard"><div id="gh-repos" class="snum em">04</div><div class="slbl">Active Repositories</div></div>
+  <div class="scard am"><div class="snum am">97+</div><div class="slbl">Mission Commits</div></div>
+  <div class="scard"><div class="snum cy">2026</div><div class="slbl">CSE Cohort (TIU)</div></div>
+  <div class="scard am"><div class="snum">OLQ</div><div class="slbl">Discipline &amp; Grit</div></div>
+</section>
+
+<section id="ethos" class="wrap sec">
+  <div class="tag">// COMMAND DIRECTIVES &amp; ETHOS</div>
+  <h2 style="margin-bottom:28px">Defense Mindset. Technical Execution.</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="ctop"><span class="pill am">01 • MISSION DISCIPLINE</span><span class="ext">DEFENSE ASPIRANT</span></div>
+      <h3>Resilience &amp; Leadership</h3>
+      <p>Preparing for the Armed Forces with daily physical conditioning, current affairs mastery, and Officer-Like Qualities (OLQs)—bringing composure and accountability to every team.</p>
+    </div>
+    <div class="card">
+      <div class="ctop"><span class="pill">02 • TECH FOR SOVEREIGNTY</span><span class="ext">CSE &amp; AI</span></div>
+      <h3>Strategic Problem Solving</h3>
+      <p>Building reliable AI decision-support tools, data analytics pipelines, and fault-tolerant software designed to perform under pressure without failure.</p>
+    </div>
+    <div class="card">
+      <div class="ctop"><span class="pill cy">03 • CONTINUOUS RECON</span><span class="ext">2026–2030</span></div>
+      <h3>Academic &amp; Field Trajectory</h3>
+      <p>PCMB graduate pursuing B.Tech CSE at Techno India University—bridging core algorithms in C, Python automation, and national hackathon challenges.</p>
+    </div>
+  </div>
 </section>
 
 <section id="builds" class="wrap sec">
   <div class="sec-head">
-    <div><div class="tag">// FLAGSHIP BUILDS</div><h2>Things I Have Engineered.</h2></div>
+    <div><div class="tag">// FIELD OPERATIONS &amp; BUILDS</div><h2>Engineered Systems.</h2></div>
     <div style="display:flex;gap:8px">
-      <button class="cli" onclick="flt('all')">All</button>
-      <button class="cli" onclick="flt('ai')">AI / ML</button>
-      <button class="cli" onclick="flt('sys')">Systems / C</button>
+      <button class="cli" onclick="flt('all')">ALL</button>
+      <button class="cli" onclick="flt('ai')">AI / INTEL</button>
+      <button class="cli" onclick="flt('sys')">SYSTEMS / C</button>
     </div>
   </div>
   <div class="grid">
     <div class="card tilt" data-cat="ai">
       <div class="ctop">
-        <span class="pill">FLAGSHIP AI</span>
+        <span class="pill">FLAGSHIP AI • 97 COMMITS</span>
         <div style="display:flex;gap:12px">
-          <a href="https://loreguardai.streamlit.app" target="_blank" class="ext" style="color:#00f5d4">Live App ↗</a>
+          <a href="https://loreguardai.streamlit.app" target="_blank" class="ext" style="color:#f59e0b">Live HUD ↗</a>
           <a href="https://github.com/Yashraj5285/Lore-Guard" target="_blank" class="ext">Code ↗</a>
         </div>
       </div>
-      <img src="https://raw.githubusercontent.com/Yashraj5285/Lore-Guard/main/assets/studio_preview.png" alt="LoreGuard AI Studio" style="width:100%;border-radius:12px;margin-bottom:16px;border:1px solid rgba(0,245,212,0.3);object-fit:cover;max-height:185px" />
       <h3>LoreGuard AI</h3>
-      <p>Full-stack AI screenplay co-writer &amp; continuity engine featuring cited plot-hole auditing, interactive SVG lore graphs, TTS playback, and 1-click canon fixes.</p>
+      <p>AI screenplay co-writer &amp; continuity verification engine featuring cited contradiction auditing (Fact/Rule IDs), interactive SVG network graphs, and TTS playback.</p>
       <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>SVG Graph</span></div>
     </div>
 
     <div class="card tilt" data-cat="sys">
       <div class="ctop">
-        <span class="pill pk">CORE SYSTEMS</span>
+        <span class="pill cy">CORE SYSTEMS</span>
         <a href="https://github.com/Yashraj5285/Programming" target="_blank" class="ext">Code ↗</a>
       </div>
       <h3>Programming &amp; Algorithms</h3>
-      <p>A structured repository tracking foundational problem-solving, data structures, and core programming implementations written in C.</p>
-      <div class="tags"><span>C</span><span>Algorithms</span><span>Git</span></div>
+      <p>Foundational command-line implementations, data structures, and algorithmic problem-solving engineered in C with strict memory discipline.</p>
+      <div class="tags"><span>C</span><span>Data Structures</span><span>Git</span></div>
     </div>
 
     <div class="card tilt" data-cat="ai">
       <div class="ctop">
-        <span class="pill am">ACTIVE MISSION</span>
+        <span class="pill am">ACTIVE RECON</span>
         <span class="ext">2026–27</span>
       </div>
-      <h3>Data Analytics &amp; Web Lab</h3>
-      <p>Exploring exploratory data analysis (EDA), Python visualization pipelines, and modern interactive web interfaces at Techno India University.</p>
+      <h3>Data Analytics &amp; Defense Tech Lab</h3>
+      <p>Developing Python telemetry analysis, data visualization workflows, and resilient web command interfaces during B.Tech CSE at TIU.</p>
       <div class="tags"><span>Python</span><span>Data Analytics</span><span>JavaScript</span></div>
     </div>
   </div>
 </section>
 
-
-<section id="roadmap" class="wrap sec">
-  <div class="tag">// FLIGHT LOG &amp; ROADMAP</div>
-  <h2>Current Mission Trajectory.</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="ctop"><span class="pill">PHASE 01 • ACTIVE</span><span class="ext">2026</span></div>
-      <h4>B.Tech CSE Foundation (TIU)</h4>
-      <p>Mastering Data Structures &amp; Algorithms in C, discrete mathematics, and core computer architecture at Techno India University, Kolkata.</p>
-    </div>
-    <div class="card">
-      <div class="ctop"><span class="pill pk">PHASE 02 • BUILDING</span><span class="ext">2026–27</span></div>
-      <h4>AI Engineering &amp; Data Pipelines</h4>
-      <p>Scaling multi-agent LLM applications like LoreGuard AI while building exploratory data analysis (EDA) workflows in Python.</p>
-    </div>
-    <div class="card">
-      <div class="ctop"><span class="pill am">PHASE 03 • TARGET</span><span class="ext">2027</span></div>
-      <h4>Hackathons &amp; Open Source</h4>
-      <p>Shipping production web tools, competing in national hackathons, and seeking software engineering &amp; data analytics internships.</p>
-    </div>
-  </div>
-</section>
-
 <section id="skills" class="wrap sec">
-  <div class="tag">// THE SKILL MATRIX</div><h2>Tech Stack &amp; Arsenal.</h2>
+  <div class="tag">// TECHNICAL ARSENAL</div><h2 style="margin-bottom:28px">Systems &amp; Capabilities.</h2>
   <div class="grid">
-    <div class="card"><h4>01. LANGUAGES</h4><ul><li>▹ Python</li><li>▹ C Programming</li><li>▹ HTML5 &amp; Modern CSS</li></ul></div>
-    <div class="card"><h4 style="color:#ff7eb6">02. AI &amp; ANALYTICS</h4><ul><li>▹ Google Gemini API</li><li>▹ Streamlit Web Apps</li><li>▹ Data Analytics Fundamentals</li></ul></div>
-    <div class="card"><h4 style="color:#fee440">03. WORKFLOW &amp; TOOLS</h4><ul><li>▹ Git &amp; GitHub</li><li>▹ VS Code &amp; Linux CLI</li><li>▹ Prompt Engineering</li></ul></div>
+    <div class="card"><h4>01. CORE LANGUAGES</h4><ul><li>▹ Python (Automation &amp; AI)</li><li>▹ C Programming (Systems &amp; DSA)</li><li>▹ HTML5, CSS3 &amp; JavaScript</li></ul></div>
+    <div class="card"><h4 style="color:#f59e0b">02. INTELLIGENCE &amp; DATA</h4><ul><li>▹ Google Gemini API Orchestration</li><li>▹ Streamlit Tactical Dashboards</li><li>▹ Exploratory Data Analytics</li></ul></div>
+    <div class="card"><h4 style="color:#06b6d4">03. FIELD TOOLS &amp; OPS</h4><ul><li>▹ Git &amp; GitHub Version Control</li><li>▹ Linux CLI &amp; Shell Scripting</li><li>▹ Strategic Leadership &amp; Teamwork</li></ul></div>
   </div>
 </section>
 
 <footer id="contact" class="wrap sec">
   <div class="cta">
-    <div class="tag">// OPEN CHANNEL</div>
-    <h2>Let us build something extraordinary.</h2>
-    <p>Open to internships, hackathon teams, and software or data analytics collaborations. Drop a note—I usually reply within a day.</p>
+    <div class="tag">// SECURE COMMS CHANNEL</div>
+    <h2>Ready for the Next Mission.</h2>
+    <p>Open to defense-tech hackathons, software engineering internships, and high-impact collaborative builds. Transmission response within 24 hours.</p>
     <div class="btns">
       <a id="mailbtn" href="mailto:yashraj5285ssp@gmail.com" class="btn1">yashraj5285ssp@gmail.com</a>
       <a href="https://github.com/Yashraj5285" target="_blank" class="btn2">GitHub</a>
@@ -224,45 +216,52 @@ h2{font-size:2.1rem;font-weight:900}
       <a href="https://www.instagram.com/ahoy_fellas.85" target="_blank" class="btn2">Instagram</a>
     </div>
   </div>
-  <div class="copy">© 2026 Yash Raj • Kolkata, India • Vibrant Cyber Edition</div>
+  <div class="copy">© 2026 Yash Raj • Defense Aspirant &amp; CSE Engineer • Jai Hind 🇮🇳</div>
 </footer>
 
 <div id="mod" class="modal hide">
   <div class="tbox">
-    <div class="tbar"><span>YASH_TERMINAL // Type 'help'</span><button onclick="tog()">ESC</button></div>
-    <div id="tout" class="tbody"><div class="c1">System ready. Commands: whoami, education, projects, skills, contact, clear</div></div>
-    <div class="tprompt"><span class="c1">guest@yashraj:~$</span><input id="tin" type="text" placeholder="type a command..." autocomplete="off"></div>
+    <div class="tbar"><span>TACTICAL_CLI // Type 'help'</span><button onclick="tog()">ESC</button></div>
+    <div id="tout" class="tbody"><div style="color:#10b981">Command link established. Commands: whoami, ethos, projects, skills, contact, clear</div></div>
+    <div class="tprompt"><span style="color:#10b981">cadet@yashraj:~$</span><input id="tin" type="text" placeholder="enter directive..." autocomplete="off"></div>
   </div>
 </div>
 
 <script>
-// Multicolor Neon Particle Constellation
-const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
-let pts=[],ms={x:null,y:null};
-const colors=["#00f5d4","#ff2a85","#9b5de5","#fee440"];
+const cv=document.getElementById("radar"),ctx=cv.getContext("2d");
+let angle=0,blips=[];
 function rsz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",rsz);rsz();
-addEventListener("mousemove",e=>{ms.x=e.clientX;ms.y=e.clientY});
-for(let i=0;i<70;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,s:Math.random()*2.2+1,c:colors[i%colors.length]});
-function anim(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  for(let i=0;i<pts.length;i++){
-    let p=pts[i];p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
-    ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();
-    for(let j=i;j<pts.length;j++){
-      let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);
-      if(d<115){ctx.strokeStyle="rgba(155,93,229,"+(0.22-d/550)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}
-    }
-    if(ms.x){
-      let d=Math.hypot(p.x-ms.x,p.y-ms.y);
-      if(d<155){ctx.strokeStyle="rgba(0,245,212,"+(0.48-d/330)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(ms.x,ms.y);ctx.stroke()}
-    }
-  }
-  requestAnimationFrame(anim);
-}anim();
+for(let i=0;i<14;i++)blips.push({r:Math.random()*260+60,a:Math.random()*Math.PI*2,op:0});
 
-// Typing Effect
-const tel=document.getElementById("typed"),rls=["Vibrant AI & Web Systems.","Data Analytics & Python Pipelines.","Intelligent LLM Applications."];
+function drawRadar(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const cx=cv.width*0.78, cy=cv.height*0.36, maxR=Math.min(cv.width,cv.height)*0.42;
+  for(let i=1;i<=4;i++){
+    ctx.strokeStyle="rgba(16,185,129,0.13)"; ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(cx,cy,(maxR/4)*i,0,Math.PI*2);ctx.stroke();
+  }
+  ctx.beginPath();ctx.moveTo(cx-maxR,cy);ctx.lineTo(cx+maxR,cy);ctx.moveTo(cx,cy-maxR);ctx.lineTo(cx,cy+maxR);ctx.stroke();
+  const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,maxR);
+  grad.addColorStop(0,"rgba(16,185,129,0.22)"); grad.addColorStop(1,"rgba(16,185,129,0.01)");
+  ctx.fillStyle=grad;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,maxR,angle-0.45,angle);ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(16,185,129,0.65)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(angle)*maxR,cy+Math.sin(angle)*maxR);ctx.stroke();
+  blips.forEach(b=>{
+    const diff=Math.abs(((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2)-b.a);
+    if(diff<0.08)b.op=1;
+    if(b.op>0){
+      const bx=cx+Math.cos(b.a)*(b.r%maxR), by=cy+Math.sin(b.a)*(b.r%maxR);
+      ctx.fillStyle="rgba(245,158,11,"+b.op+")";
+      ctx.beginPath();ctx.arc(bx,by,3.2,0,Math.PI*2);ctx.fill();
+      b.op-=0.008;
+    }
+  });
+  angle+=0.015;
+  requestAnimationFrame(drawRadar);
+}drawRadar();
+
+const tel=document.getElementById("typed"),rls=["AI & Tactical Software Systems.","Data Analytics & Python Pipelines.","Resilient Full-Stack Engineering."];
 let ri=0,ci=0,dl=0;
 function typ(){
   let w=rls[ri];tel.textContent=dl?w.slice(0,ci--):w.slice(0,ci++);
@@ -271,23 +270,20 @@ function typ(){
   setTimeout(typ,sp);
 }typ();
 
-// 3D Card Tilt
 document.querySelectorAll(".tilt").forEach(c=>{
   c.addEventListener("mousemove",e=>{
     let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    c.style.transform="perspective(900px) rotateY("+(x*12)+"deg) rotateX("+(-y*12)+"deg) scale(1.02)";
+    c.style.transform="perspective(900px) rotateY("+(x*10)+"deg) rotateX("+(-y*10)+"deg) scale(1.02)";
   });
   c.addEventListener("mouseleave",()=>c.style.transform="perspective(900px) rotateY(0) rotateX(0) scale(1)");
 });
 
-// Filter Cards
 function flt(cat){
   document.querySelectorAll("#builds .card").forEach(c=>{
     c.style.display=(cat==="all"||c.dataset.cat===cat)?"block":"none";
   });
 }
 
-// Live IST Clock + GitHub Repo Counter + Copy Email
 setInterval(()=>{
   document.getElementById("ist").textContent="IST "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:false});
 },1000);
@@ -296,27 +292,26 @@ fetch("https://api.github.com/users/Yashraj5285").then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 document.getElementById("mailbtn").addEventListener("click",e=>{
   e.preventDefault();navigator.clipboard.writeText("yashraj5285ssp@gmail.com");
-  e.target.textContent="Copied Email ✓";setTimeout(()=>e.target.textContent="yashraj5285ssp@gmail.com",2000);
+  e.target.textContent="COMMS COPIED ✓";setTimeout(()=>e.target.textContent="yashraj5285ssp@gmail.com",2000);
 });
 
-// Terminal Modal
 const mod=document.getElementById("mod"),tin=document.getElementById("tin"),tout=document.getElementById("tout");
 function tog(){mod.classList.toggle("hide");if(!mod.classList.contains("hide"))tin.focus()}
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();tog()}if(e.key==="Escape"&&!mod.classList.contains("hide"))tog()});
 tin.addEventListener("keydown",e=>{
   if(e.key==="Enter"){
     let c=tin.value.trim().toLowerCase();tin.value="";if(!c)return;
-    tout.innerHTML+="<div style=color:#b8b5d0>&gt; "+c+"</div>";
+    tout.innerHTML+="<div style=color:#94a3b8>&gt; "+c+"</div>";
     const m={
-      help:"Commands: whoami | education | projects | skills | contact | clear",
-      whoami:"Yash Raj — B.Tech CSE Student at Techno India University, building vibrant AI & Software tools.",
-      education:"B.Tech CSE (2026–2030) @ Techno India University, Kolkata | PCMB Graduate.",
-      projects:"1. LoreGuard AI (Screenplay Co-Writer) | 2. Programming (C & Algorithms)",
-      skills:"Python, C, HTML/CSS, JavaScript, Streamlit, Gemini API, Data Analytics.",
+      help:"Commands: whoami | ethos | projects | skills | contact | clear",
+      whoami:"Yash Raj — Defense Aspirant & B.Tech CSE Student @ Techno India University, Kolkata.",
+      ethos:"Service Before Self • Discipline, Physical Conditioning, Strategic Problem Solving & OLQs.",
+      projects:"1. LoreGuard AI (Continuity & Screenplay Engine) | 2. Programming & Algorithms (C)",
+      skills:"Python, C, HTML/CSS, JavaScript, Streamlit, Gemini API, Data Analytics, Linux.",
       contact:"Email: yashraj5285ssp@gmail.com | GitHub: @Yashraj5285"
     };
     if(c==="clear")tout.innerHTML="";
-    else tout.innerHTML+="<div class=c1>"+(m[c]||"Unknown command. Type 'help'.")+"</div>";
+    else tout.innerHTML+="<div style=color:#10b981>"+(m[c]||"Invalid directive. Type 'help'.")+"</div>";
     tout.scrollTop=tout.scrollHeight;
   }
 });
