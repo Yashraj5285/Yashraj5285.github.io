@@ -151,3 +151,36 @@ input.addEventListener('keydown', e => {
     output.scrollTop = output.scrollHeight;
   }
 });
+
+// 6. Magnetic Pull on Primary & Secondary Buttons
+document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.28;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0px, 0px)';
+  });
+});
+
+// 7. Smooth Count-Up Animation for Numeric Stats
+document.querySelectorAll('.stat-num').forEach(stat => {
+  const raw = stat.textContent.trim();
+  const target = parseInt(raw, 10);
+  if (!isNaN(target)) {
+    const padLength = raw.length;
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 45));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        stat.textContent = String(target).padStart(padLength, '0');
+        clearInterval(timer);
+      } else {
+        stat.textContent = String(current).padStart(padLength, '0');
+      }
+    }, 28);
+  }
+});

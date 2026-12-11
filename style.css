@@ -209,3 +209,47 @@ body::after {
     transform: scale(1.03) translate(16px, -12px);
   }
 }
+
+/* 1. Zero-Gravity Floating Badge */
+.badge {
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 2. Animated Neon Light Sweep on Cards */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(16, 185, 129, 0.14),
+    rgba(6, 182, 212, 0.14),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.glass-card:hover::before {
+  left: 160%;
+}
+
+/* 3. Smooth Magnetic Button Transition */
+.btn-primary, .btn-secondary, .cli-btn {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
