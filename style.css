@@ -1,0 +1,21 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.glow-card:hover {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.15);
+  border-color: #10b981;
+}

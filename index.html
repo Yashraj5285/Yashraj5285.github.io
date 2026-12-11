@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Raj // Mission Log</title>
+  <script src="https://https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-grid min-h-screen selection:bg-emerald-500 selection:text-black">
+
+  <!-- Top Navigation -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-zinc-950/80 border-b border-zinc-800">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <span class="mono font-bold text-emerald-400 tracking-wider">YASH_LOG // v1.0</span>
+      <div class="flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#builds" class="hover:text-white transition">Builds</a>
+        <a href="#skills" class="hover:text-white transition">Matrix</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+        <button onclick="toggleTerminal()" class="mono text-xs bg-zinc-900 border border-zinc-700 px-2.5 py-1 rounded text-emerald-400 hover:border-emerald-500 transition cursor-pointer">
+          Ctrl + K
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="max-w-5xl mx-auto px-6 pt-20 pb-16">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs mono mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      SYSTEM ONLINE • B.TECH CSE @ TECHNO INDIA UNIVERSITY
+    </div>
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
+      Hello, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Yash Raj.</span>
+    </h1>
+    <p class="text-lg md:text-xl text-zinc-400 max-w-2xl leading-relaxed mb-8">
+      I am a B.Tech Computer Science student (2026–30) and PCMB graduate passionate about <span class="text-white font-semibold">Software Development, AI applications, and Data Analytics</span>—building practical tools that solve real problems.
+    </p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#builds" class="px-6 py-3 rounded-lg bg-emerald-500 text-zinc-950 font-bold hover:bg-emerald-400 transition">
+        Explore Builds →
+      </a>
+      <a href="#contact" class="px-6 py-3 rounded-lg bg-zinc-900 border border-zinc-700 font-semibold hover:border-zinc-500 transition">
+        Open Channel
+      </a>
+    </div>
+  </header>
+
+  <!-- Telemetry Stats -->
+  <section class="max-w-5xl mx-auto px-6 py-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+        <div class="text-3xl font-extrabold text-white mono">03</div>
+        <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">GitHub Repos</div>
+      </div>
+      <div class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+        <div class="text-3xl font-extrabold text-emerald-400 mono">2026</div>
+        <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">CSE Cohort (TIU)</div>
+      </div>
+      <div class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+        <div class="text-3xl font-extrabold text-white mono">AI/DA</div>
+        <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Core Focus</div>
+      </div>
+      <div class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800">
+        <div class="text-3xl font-extrabold text-cyan-400 mono">KOL</div>
+        <div class="text-xs text-zinc-400 uppercase tracking-wider mt-1">Kolkata, India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flagship Builds -->
+  <section id="builds" class="max-w-5xl mx-auto px-6 py-16">
+    <div class="mono text-xs text-emerald-400 uppercase tracking-widest mb-2">// Flagship Builds</div>
+    <h2 class="text-3xl font-bold mb-8">Things I've Engineered.</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glow-card p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="mono text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">AI APPLICATION</span>
+            <a href="https://https://github.com/Lore-Guard" target="_blank" class="text-xs mono text-zinc-400 hover:text-white">Source Code ↗</a>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Lore-Guard</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+            An AI-powered screenplay co-writer and story continuity checker designed to keep complex narratives consistent and catch plot contradictions automatically.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 mono text-xs text-zinc-300">
+          <span class="px-2 py-1 bg-zinc-800 rounded">Python</span>
+          <span class="px-2 py-1 bg-zinc-800 rounded">Streamlit</span>
+          <span class="px-2 py-1 bg-zinc-800 rounded">Gemini API</span>
+        </div>
+      </div>
+
+      <div class="glow-card p-6 rounded-2xl bg-zinc-900/70 border border-zinc-800 transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="mono text-xs px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">CORE SYSTEMS</span>
+            <a href="https://https://github.com/Programming" target="_blank" class="text-xs mono text-zinc-400 hover:text-white">Source Code ↗</a>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Programming & Algorithms</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+            A structured repository tracking foundational problem-solving, data structures, and core programming implementations written in C.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 mono text-xs text-zinc-300">
+          <span class="px-2 py-1 bg-zinc-800 rounded">C</span>
+          <span class="px-2 py-1 bg-zinc-800 rounded">Algorithms</span>
+          <span class="px-2 py-1 bg-zinc-800 rounded">Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Matrix -->
+  <section id="skills" class="max-w-5xl mx-auto px-6 py-16 border-t border-zinc-800/80">
+    <div class="mono text-xs text-emerald-400 uppercase tracking-widest mb-2">// The Skill Matrix</div>
+    <h2 class="text-3xl font-bold mb-8">Tech Stack & Arsenal.</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+        <h3 class="mono text-sm text-emerald-400 font-bold mb-4">01. LANGUAGES</h3>
+        <ul class="space-y-2 text-zinc-300 text-sm">
+          <li>• Python</li>
+          <li>• C Programming</li>
+          <li>• HTML5 & Modern CSS</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+        <h3 class="mono text-sm text-cyan-400 font-bold mb-4">02. AI & ANALYTICS</h3>
+        <ul class="space-y-2 text-zinc-300 text-sm">
+          <li>• Google Gemini API</li>
+          <li>• Streamlit Web Apps</li>
+          <li>• Data Analytics Fundamentals</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+        <h3 class="mono text-sm text-purple-400 font-bold mb-4">03. WORKFLOW & TOOLS</h3>
+        <ul class="space-y-2 text-zinc-300 text-sm">
+          <li>• Git & GitHub</li>
+          <li>• VS Code</li>
+          <li>• Prompt Engineering</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Channel -->
+  <footer id="contact" class="max-w-5xl mx-auto px-6 py-16 border-t border-zinc-800/80">
+    <div class="p-8 md:p-12 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-950 border border-zinc-800 text-center">
+      <div class="mono text-xs text-emerald-400 mb-2">// OPEN CHANNEL</div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's build something extraordinary.</h2>
+      <p class="text-zinc-400 max-w-lg mx-auto mb-8">
+        Open to internships, hackathon teams, and software or data analytics collaborations. Drop a note—I usually reply within a day.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 mono text-sm">
+        <a href="mailto:yashraj5285ssp@gmail.com" class="px-6 py-3 rounded-lg bg-emerald-500 text-zinc-950 font-bold hover:bg-emerald-400 transition">
+          yashraj5285ssp@gmail.com
+        </a>
+        <a href="https://https://github.com" target="_blank" class="px-6 py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition">GitHub</a>
+        <a href="https://https://linkedin.com" target="_blank" class="px-6 py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition">LinkedIn</a>
+        <a href="https://https://instagram.com" target="_blank" class="px-6 py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition">Instagram</a>
+      </div>
+    </div>
+    <p class="text-center text-zinc-600 text-xs mono mt-8">© 2026 Yash Raj • Kolkata, India. Built with precision.</p>
+  </footer>
+
+  <!-- Interactive Command Terminal Modal -->
+  <div id="terminalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-emerald-500/50 rounded-xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="px-4 py-2 bg-zinc-900 border-b border-zinc-800 flex justify-between items-center mono text-xs text-zinc-400">
+        <span>YASH_TERMINAL // Type 'help'</span>
+        <button onclick="toggleTerminal()" class="hover:text-white cursor-pointer">ESC</button>
+      </div>
+      <div id="terminalOutput" class="p-4 h-48 overflow-y-auto mono text-xs space-y-2 text-zinc-300">
+        <div class="text-emerald-400">System ready. Available commands: whoami, education, projects, skills, contact, clear</div>
+      </div>
+      <div class="px-4 py-3 bg-zinc-900/50 border-t border-zinc-800 flex items-center gap-2 mono text-xs">
+        <span class="text-emerald-400">guest@yashraj:~$</span>
+        <input id="terminalInput" type="text" placeholder="type a command..." class="bg-transparent outline-none flex-1 text-white" autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
