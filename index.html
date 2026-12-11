@@ -121,6 +121,9 @@ h2{font-size:2rem;font-weight:900}
     <a href="#contact" class="btn2">[ OPEN COMMS ]</a>
     <button onclick="window.print()" class="btn2" style="cursor:pointer">[ PRINT DOSSIER ↓ ]</button>
   </div>
+  <div style="margin-top:22px;font-family:monospace;font-size:12px;color:#94a3b8;display:flex;align-items:center;gap:8px">
+    <span style="color:#f59e0b">▸ CURRENT DIRECTIVE:</span> B.Tech CSE Sem-1 @ TIU • DSA in C • SSB / Defense Prep
+  </div>
 </header>
 
 <section class="wrap stats">
@@ -311,7 +314,7 @@ tin.addEventListener("keydown",e=>{
     let c=tin.value.trim().toLowerCase();tin.value="";if(!c)return;
     tout.innerHTML+="<div style=color:#94a3b8>&gt; "+c+"</div>";
     const m={
-      help:"Commands: whoami | ethos | education | projects | skills | contact | clear",
+      help:"Commands: whoami | ethos | education | projects | skills | loreguard | github | dossier | contact | clear",
       education:"Sainik School Purulia (2019–2026, PCMB) -> B.Tech CSE @ Techno India University (2026–2030).",
       whoami:"Yash Raj (Callsign: Josh) — Sainik School Purulia (2019–26), NCC Cadet, Defense Aspirant & B.Tech CSE @ TIU.",
       ethos:"Sainik School Purulia | NCC Cadet | Equestrian | Marathons | Basketball | Public Speaker • Aim: Armed Forces.",
@@ -320,6 +323,9 @@ tin.addEventListener("keydown",e=>{
       contact:"Email: yashraj5285ssp@gmail.com | GitHub: @Yashraj5285"
     };
     if(c==="clear")tout.innerHTML="";
+    else if(c==="loreguard"){tout.innerHTML+="<div style=color:#f59e0b>Launching LoreGuard AI HUD...</div>";window.open("https://streamlit.app","_blank");}
+    else if(c==="github"){tout.innerHTML+="<div style=color:#f59e0b>Opening GitHub Command...</div>";window.open("https://github.com","_blank");}
+    else if(c==="dossier"){tog();setTimeout(()=>window.print(),300);}
     else tout.innerHTML+="<div style=color:#10b981>"+(m[c]||"Invalid directive. Type 'help'.")+"</div>";
     tout.scrollTop=tout.scrollHeight;
   }
