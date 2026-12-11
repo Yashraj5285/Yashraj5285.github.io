@@ -1,453 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yash Raj // Mission Log</title>
-  <style>
-    :root {
-      --bg: #05070c;
-      --surface: rgba(15, 22, 34, 0.72);
-      --border: rgba(255, 255, 255, 0.1);
-      --emerald: #10b981;
-      --cyan: #06b6d4;
-      --purple: #a855f7;
-      --text: #f4f4f5;
-      --muted: #9ca3af;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.2), transparent 42%),
-        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.16), transparent 50%),
-        #05070c;
-      animation: aurora 14s ease-in-out infinite alternate;
-    }
-    @keyframes aurora {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.07) translate(-15px, 12px); }
-    }
-    #particle-canvas { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
-    #cursor-glow {
-      position: fixed; width: 480px; height: 480px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.16), transparent 70%);
-      border-radius: 50%; transform: translate(-50%, -50%);
-      pointer-events: none; z-index: -1;
-    }
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-    .navbar {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(14px); background: rgba(5, 7, 12, 0.8);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 66px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: monospace; font-weight: 700; color: var(--emerald); }
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: 0.2s; }
-    .nav-links a:hover { color: #fff; }
-    .cli-btn {
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.45);
-      color: var(--emerald); font-family: monospace; font-size: 12px;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
-    }
-    .cli-btn:hover { background: var(--emerald); color: #000; }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald); animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
-    .hero { padding: 85px 24px 55px; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--emerald); font-family: monospace; font-size: 12px; margin-bottom: 22px;
-      animation: floatBadge 3.5s ease-in-out infinite;
-    }
-    @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    .hero-title { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 18px; }
-    .gradient-text { background: linear-gradient(90deg, var(--emerald), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 650px; margin-bottom: 30px; }
-    .typed-highlight { color: #fff; font-weight: 600; border-right: 2px solid var(--emerald); padding-right: 4px; }
-    .hero-actions, .social-row { display: flex; flex-wrap: wrap; gap: 14px; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald), #059669); color: #030712;
-      font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 10px;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.3); transition: 0.2s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(16, 185, 129, 0.55); }
-    .btn-secondary {
-      background: var(--surface); border: 1px solid var(--border); color: #fff;
-      font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 10px; transition: 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--emerald); transform: translateY(-2px); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 40px; }
-    .stat-card { background: var(--surface); border: 1px solid var(--border); padding: 22px; border-radius: 14px; backdrop-filter: blur(10px); }
-    .stat-num { font-family: monospace; font-size: 2rem; font-weight: 800; }
-    .stat-num.accent { color: var(--emerald); }
-    .stat-num.cyan { color: var(--cyan); }
-    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
-    .section { padding: 65px 24px; border-top: 1px solid var(--border); }
-    .sec-tag { font-family: monospace; font-size: 12px; color: var(--emerald); letter-spacing: 2px; margin-bottom: 8px; }
-    .sec-title { font-size: 2rem; font-weight: 800; margin-bottom: 30px; }
-    .bento-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
-    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .glass-card {
-      position: relative; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 28px; backdrop-filter: blur(12px);
-      transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
-    }
-    .glass-card::before {
-      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(16, 185, 129, 0.16), transparent);
-      transform: skewX(-25deg); transition: left 0.6s ease; pointer-events: none;
-    }
-    .glass-card:hover::before { left: 160%; }
-    .glass-card:hover { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.15); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .pill { font-family: monospace; font-size: 11px; padding: 4px 10px; border-radius: 6px; }
-    .pill.emerald { background: rgba(16, 185, 129, 0.12); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .pill.cyan { background: rgba(6, 182, 212, 0.12); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.3); }
-    .ext-link { font-family: monospace; font-size: 12px; color: var(--muted); text-decoration: none; }
-    .ext-link:hover { color: #fff; }
-    .glass-card h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .glass-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tags span { font-family: monospace; font-size: 12px; background: rgba(255,255,255,0.07); padding: 4px 10px; border-radius: 6px; }
-    .glass-card h4 { font-family: monospace; font-size: 13px; margin-bottom: 14px; }
-    .emerald-text { color: var(--emerald); }
-    .cyan-text { color: var(--cyan); }
-    .purple-text { color: var(--purple); }
-    .glass-card ul { list-style: none; color: #d4d4d8; font-size: 0.95rem; }
-    .glass-card li { margin-bottom: 8px; padding-left: 14px; position: relative; }
-    .glass-card li::before { content: '▹'; position: absolute; left: 0; color: var(--emerald); }
-    .cta-box {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(15, 22, 34, 0.85));
-      border: 1px solid var(--border); border-radius: 22px; padding: 48px 28px; text-align: center;
-    }
-    .cta-box h2 { font-size: 2rem; margin-bottom: 12px; }
-    .cta-box p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
-    .cta-box .social-row { justify-content: center; }
-    .copyright { text-align: center; font-family: monospace; font-size: 12px; color: #52525b; margin-top: 36px; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .hidden { display: none !important; }
-    .terminal-box { width: 100%; max-width: 540px; background: #090c12; border: 1px solid var(--emerald); border-radius: 12px; overflow: hidden; box-shadow: 0 0 40px rgba(16,185,129,0.25); }
-    .terminal-bar { background: #111622; padding: 10px 16px; display: flex; justify-content: space-between; font-family: monospace; font-size: 12px; color: var(--muted); }
-    .terminal-bar button { background: none; border: none; color: #fff; cursor: pointer; font-family: monospace; }
-    .terminal-body { padding: 16px; height: 200px; overflow-y: auto; font-family: monospace; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
-    .terminal-prompt { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); font-family: monospace; font-size: 13px; }
-    .terminal-prompt input { background: transparent; border: none; outline: none; color: #fff; flex: 1; font-family: monospace; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Yash Raj // Vibrant Mission Control</title>
+<style>
+:root{
+  --bg:#06040f;
+  --card:rgba(18,14,38,0.72);
+  --bdr:rgba(255,255,255,0.12);
+  --cyan:#00f5d4;
+  --pink:#ff2a85;
+  --violet:#9b5de5;
+  --amber:#fee440;
+  --txt:#ffffff;
+  --mut:#b8b5d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.6;overflow-x:hidden;
+}
+/* Vibrant Animated Neon Orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-3;opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:460px;height:460px;background:#ff2a85;top:-80px;left:-100px}
+.o2{width:520px;height:520px;background:#00f5d4;bottom:-120px;right:-100px;animation-delay:-5s}
+.o3{width:420px;height:420px;background:#9b5de5;top:38%;left:45%;animation-delay:-9s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(45px,-35px) scale(1.15)}}
+
+canvas{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* Navbar */
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px);background:rgba(6,4,15,.78);border-bottom:1px solid var(--bdr)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:monospace;font-weight:800;font-size:15px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pls 1.5s infinite}
+@keyframes pls{50%{opacity:.3;transform:scale(1.4)}}
+.links{display:flex;align-items:center;gap:20px}
+.links a{color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;transition:.2s}.links a:hover{color:var(--cyan)}
+.clock{font-family:monospace;font-size:12px;color:var(--amber);background:rgba(254,228,64,.12);padding:4px 10px;border-radius:6px;border:1px solid rgba(254,228,64,.3)}
+.cli{background:linear-gradient(135deg,rgba(0,245,212,.18),rgba(255,42,133,.18));border:1px solid var(--cyan);color:#fff;font-family:monospace;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.2s}
+.cli:hover{background:var(--cyan);color:#06040f;box-shadow:0 0 20px var(--cyan)}
+
+/* Hero */
+.hero{padding:90px 24px 60px}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:99px;background:rgba(255,42,133,.14);border:1px solid rgba(255,42,133,.45);color:#ff7eb6;font-family:monospace;font-size:12px;font-weight:700;margin-bottom:24px;animation:flt 3.5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-6px)}}
+h1{font-size:clamp(2.8rem,6.5vw,4.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.08;margin-bottom:20px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--amber));background-size:250% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250% center}}
+.sub{font-size:1.18rem;color:var(--mut);max-width:660px;margin-bottom:32px}
+#typed{color:var(--cyan);font-weight:700;border-right:2px solid var(--pink);padding-right:5px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn1{background:linear-gradient(135deg,var(--cyan),#00bbf9);color:#06040f;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px;box-shadow:0 0 26px rgba(0,245,212,.45);transition:.25s;font-size:14px}
+.btn1:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 38px rgba(0,245,212,.75)}
+.btn2{background:var(--card);border:1px solid rgba(255,42,133,.45);color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px;backdrop-filter:blur(10px);transition:.25s;font-size:14px}
+.btn2:hover{background:rgba(255,42,133,.18);border-color:var(--pink);transform:translateY(-3px);box-shadow:0 0 26px rgba(255,42,133,.4)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:44px}
+.scard{background:var(--card);border:1px solid var(--bdr);padding:24px;border-radius:16px;backdrop-filter:blur(12px);transition:.25s}
+.scard:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.snum{font-family:monospace;font-size:2.2rem;font-weight:900}
+.c1{color:var(--cyan)}.c2{color:var(--pink)}.c3{color:var(--amber)}.c4{color:var(--violet)}
+.slbl{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;margin-top:4px;font-weight:600}
+
+/* Sections & Cards */
+.sec{padding:70px 24px;border-top:1px solid var(--bdr)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:32px}
+.tag{font-family:monospace;font-size:12px;color:var(--pink);letter-spacing:2px;font-weight:700;margin-bottom:6px}
+h2{font-size:2.1rem;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:28px;backdrop-filter:blur(14px);transition:transform .15s,border-color .3s,box-shadow .3s}
+.card:hover{border-color:var(--cyan);box-shadow:0 14px 36px rgba(0,245,212,.22)}
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pill{font-family:monospace;font-size:11px;font-weight:700;padding:4px 11px;border-radius:6px;background:rgba(0,245,212,.14);color:var(--cyan);border:1px solid rgba(0,245,212,.35)}
+.pill.pk{background:rgba(255,42,133,.14);color:#ff7eb6;border-color:rgba(255,42,133,.35)}
+.pill.am{background:rgba(254,228,64,.14);color:var(--amber);border-color:rgba(254,228,64,.35)}
+.ext{font-family:monospace;font-size:12px;font-weight:700;color:var(--mut);text-decoration:none;transition:.2s}.ext:hover{color:var(--cyan)}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.card p{color:var(--mut);font-size:.95rem;margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-family:monospace;font-size:12px;font-weight:600;background:rgba(155,93,229,.18);border:1px solid rgba(155,93,229,.35);color:#e0c3fc;padding:4px 10px;border-radius:7px}
+.card h4{font-family:monospace;font-size:13px;margin-bottom:14px;color:var(--cyan)}
+.card ul{list-style:none;color:#e4e4e7;font-size:.95rem}.card li{margin-bottom:8px}
+
+/* CTA & Terminal */
+.cta{background:linear-gradient(135deg,rgba(255,42,133,.16),rgba(0,245,212,.12),rgba(18,14,38,.9));border:1px solid rgba(255,42,133,.4);border-radius:24px;padding:52px 28px;text-align:center}
+.cta h2{margin-bottom:12px}.cta p{color:var(--mut);max-width:520px;margin:0 auto 28px}.cta .btns{justify-content:center}
+.copy{text-align:center;font-family:monospace;font-size:12px;color:#71717a;margin-top:36px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(6,4,15,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.hide{display:none!important}
+.tbox{width:100%;max-width:540px;background:#0b081a;border:1px solid var(--cyan);border-radius:14px;overflow:hidden;box-shadow:0 0 40px rgba(0,245,212,.3)}
+.tbar{background:#140f2d;padding:10px 16px;display:flex;justify-content:space-between;font-family:monospace;font-size:12px;color:var(--cyan)}
+.tbar button{background:none;border:none;color:#fff;cursor:pointer;font-weight:700}
+.tbody{padding:16px;height:200px;overflow-y:auto;font-family:monospace;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.tprompt{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--bdr);font-family:monospace;font-size:13px}
+.tprompt input{background:transparent;border:none;outline:none;color:#fff;flex:1;font-family:monospace}
+</style>
 </head>
 <body>
-  <canvas id="particle-canvas"></canvas>
-  <div id="cursor-glow"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<canvas id="cv"></canvas>
 
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <div class="brand"><span class="pulse-dot"></span><span>YASH_LOG // v4.5</span></div>
-      <div class="nav-links">
-        <a href="#builds">Builds</a>
-        <a href="#skills">Matrix</a>
-        <a href="#contact">Channel</a>
-        <button onclick="toggleTerminal()" class="cli-btn">Ctrl + K</button>
-      </div>
-    </div>
-  </nav>
-
-  <header class="container hero">
-    <div class="badge"><span class="pulse-dot"></span>SYSTEM ONLINE • B.TECH CSE @ TECHNO INDIA UNIVERSITY</div>
-    <h1 class="hero-title">Hello, I'm <span class="gradient-text">Yash Raj.</span></h1>
-    <p class="hero-sub">
-      B.Tech Computer Science student (2026–30) &amp; PCMB graduate building in
-      <span id="typed-role" class="typed-highlight">Software Development &amp; AI.</span>
-    </p>
-    <div class="hero-actions">
-      <a href="#builds" class="btn-primary">Explore Builds →</a>
-      <a href="#contact" class="btn-secondary">Open Channel</a>
-    </div>
-  </header>
-
-  <section class="container stats-grid">
-    <div class="stat-card"><div class="stat-num">03</div><div class="stat-label">GitHub Repos</div></div>
-    <div class="stat-card"><div class="stat-num accent">2026</div><div class="stat-label">CSE Cohort (TIU)</div></div>
-    <div class="stat-card"><div class="stat-num">AI / DA</div><div class="stat-label">Core Focus</div></div>
-    <div class="stat-card"><div class="stat-num cyan">KOL</div><div class="stat-label">Kolkata, India</div></div>
-  </section>
-
-  <section id="builds" class="wrap sec">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px">
-  <div>
-    <div class="tag">// FLAGSHIP BUILDS</div>
-    <h2 style="margin:0">Things I Have Engineered.</h2>
+<nav><div class="wrap nav-in">
+  <div class="brand"><span class="dot"></span><span>YASH_LOG // NEON</span></div>
+  <div class="links">
+    <span id="ist" class="clock">IST --:--</span>
+    <a href="#builds">Builds</a>
+    <a href="#skills">Matrix</a>
+    <a href="#contact">Channel</a>
+    <button onclick="tog()" class="cli">Ctrl + K</button>
   </div>
-  <div id="filter-bar" style="display:flex;gap:8px">
-    <button class="cli" onclick="filterCards('all')">All</button>
-    <button class="cli" onclick="filterCards('ai')">AI / ML</button>
-    <button class="cli" onclick="filterCards('sys')">Systems / C</button>
-  </div>
-</div>
-<div class="grid">
-  <div class="card tilt">
-    <div class="ctop">
-      <span class="pill">FLAGSHIP AI • 97 COMMITS</span>
-      <div style="display:flex;gap:12px">
-        <a href="https://github.com/Yashraj5285/Lore-Guard" target="_blank" class="ext" style="color:#10b981;font-weight:700">Live App ↗</a>
-        <a href="https://github.com/Yashraj5285/Lore-Guard" target="_blank" class="ext">Source Code ↗</a>
-      </div>
-    </div>
-    <h3 data-cat="ai">LoreGuard AI</h3>
-    <p>Full-stack AI screenplay co-writer &amp; continuity engine featuring cited plot-hole auditing (Fact/Rule IDs), interactive SVG lore graphs, TTS playback, and 1-click canon fixes.</p>
-    <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>SVG Graph</span><span>TTS</span></div>
-  </div>
+</div></nav>
 
-  <div class="card tilt">
-    <div class="ctop">
-      <span class="pill">CORE SYSTEMS</span>
-      <a href="https://github.com/Yashraj5285/Programming" target="_blank" class="ext">Source Code ↗</a>
-    </div>
-    <h3 data-cat="sys">Programming &amp; Algorithms</h3>
-    <p>A structured repository tracking foundational problem-solving, data structures, and core programming implementations written in C.</p>
-    <div class="tags"><span>C</span><span>Algorithms</span><span>Git</span></div>
+<header class="wrap hero">
+  <div class="badge"><span class="dot"></span>SYSTEM ONLINE • B.TECH CSE @ TECHNO INDIA UNIVERSITY</div>
+  <h1>Hello, I am <span class="grad">Yash Raj.</span></h1>
+  <p class="sub">B.Tech Computer Science student (2026–30) &amp; PCMB graduate engineering <span id="typed">Vibrant AI &amp; Web Systems.</span></p>
+  <div class="btns">
+    <a href="#builds" class="btn1">Explore Builds →</a>
+    <a href="#contact" class="btn2">Open Channel</a>
   </div>
+</header>
 
-  <div class="card tilt">
-    <div class="ctop">
-      <span class="pill" style="color:#a855f7;border-color:rgba(168,85,247,.35);background:rgba(168,85,247,.12)">ACTIVE MISSION</span>
-      <span class="ext">2026–27</span>
-    </div>
-    <h3 data-cat="ai">Data Analytics &amp; Web Lab</h3>
-    <p>Exploring exploratory data analysis (EDA), Python visualization pipelines, and full-stack web architecture as part of B.Tech CSE coursework at TIU.</p>
-    <div class="tags"><span>Python</span><span>Pandas</span><span>JavaScript</span></div>
-  </div>
-</div>
+<section class="wrap stats">
+  <div class="scard"><div id="gh-repos" class="snum c1">04</div><div class="slbl">GitHub Repos</div></div>
+  <div class="scard"><div class="snum c2">97+</div><div class="slbl">LoreGuard Commits</div></div>
+  <div class="scard"><div class="snum c3">2026</div><div class="slbl">CSE Cohort (TIU)</div></div>
+  <div class="scard"><div class="snum c4">KOL</div><div class="slbl">Kolkata, India</div></div>
 </section>
 
-  <section id="skills" class="container section">
-    <div class="sec-tag">// THE SKILL MATRIX</div>
-    <h2 class="sec-title">Tech Stack &amp; Arsenal.</h2>
-    <div class="matrix-grid">
-      <div class="glass-card"><h4 class="emerald-text">01. LANGUAGES</h4><ul><li>Python</li><li>C Programming</li><li>HTML5 &amp; Modern CSS</li></ul></div>
-      <div class="glass-card"><h4 class="cyan-text">02. AI &amp; ANALYTICS</h4><ul><li>Google Gemini API</li><li>Streamlit Web Apps</li><li>Data Analytics Fundamentals</li></ul></div>
-      <div class="glass-card"><h4 class="purple-text">03. WORKFLOW &amp; TOOLS</h4><ul><li>Git &amp; GitHub</li><li>VS Code &amp; Linux CLI</li><li>Prompt Engineering</li></ul></div>
-    </div>
-  </section>
-
-  <footer id="contact" class="container section">
-    <div class="cta-box">
-      <div class="sec-tag">// OPEN CHANNEL</div>
-      <h2>Let's build something extraordinary.</h2>
-      <p>Open to internships, hackathon teams, and software or data analytics collaborations. Drop a note—I usually reply within a day.</p>
-      <div class="social-row">
-        <a href="mailto:yashraj5285ssp@gmail.com" class="btn-primary">yashraj5285ssp@gmail.com</a>
-        <a href="https://github.com/Yashraj5285" target="_blank" class="btn-secondary">GitHub</a>
-        <a href="https://www.linkedin.com/in/yash-raj-80855840b" target="_blank" class="btn-secondary">LinkedIn</a>
-        <a href="https://www.instagram.com/ahoy_fellas.85" target="_blank" class="btn-secondary">Instagram</a>
-      </div>
-    </div>
-    <div class="copyright">© 2026 Yash Raj • Kolkata, India • Engineered with Precision</div>
-  </footer>
-
-  <div id="terminalModal" class="modal-backdrop hidden">
-    <div class="terminal-box">
-      <div class="terminal-bar"><span>YASH_TERMINAL // Type 'help'</span><button onclick="toggleTerminal()">ESC</button></div>
-      <div id="terminalOutput" class="terminal-body"><div class="emerald-text">System ready. Commands: whoami, education, projects, skills, contact, clear</div></div>
-      <div class="terminal-prompt"><span class="emerald-text">guest@yashraj:~$</span><input id="terminalInput" type="text" placeholder="type a command..." autocomplete="off" /></div>
+<section id="builds" class="wrap sec">
+  <div class="sec-head">
+    <div><div class="tag">// FLAGSHIP BUILDS</div><h2>Things I Have Engineered.</h2></div>
+    <div style="display:flex;gap:8px">
+      <button class="cli" onclick="flt('all')">All</button>
+      <button class="cli" onclick="flt('ai')">AI / ML</button>
+      <button class="cli" onclick="flt('sys')">Systems / C</button>
     </div>
   </div>
+  <div class="grid">
+    <div class="card tilt" data-cat="ai">
+      <div class="ctop">
+        <span class="pill">FLAGSHIP AI</span>
+        <div style="display:flex;gap:12px">
+          <a href="https://loreguardai.streamlit.app" target="_blank" class="ext" style="color:#00f5d4">Live App ↗</a>
+          <a href="https://github.com/Yashraj5285/Lore-Guard" target="_blank" class="ext">Code ↗</a>
+        </div>
+      </div>
+      <h3>LoreGuard AI</h3>
+      <p>Full-stack AI screenplay co-writer &amp; continuity engine featuring cited plot-hole auditing, interactive SVG lore graphs, TTS playback, and 1-click canon fixes.</p>
+      <div class="tags"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>SVG Graph</span></div>
+    </div>
 
-  <script>
-    const canvas = document.getElementById('particle-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    const mouse = { x: null, y: null };
-    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-    window.addEventListener('resize', resize); resize();
-    window.addEventListener('mousemove', e => {
-      mouse.x = e.clientX; mouse.y = e.clientY;
-      const g = document.getElementById('cursor-glow');
-      if (g) { g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px'; }
-    });
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
-        this.vx = (Math.random() - 0.5) * 0.8; this.vy = (Math.random() - 0.5) * 0.8;
-        this.size = Math.random() * 2 + 1;
-      }
-      update() {
-        this.x += this.vx; this.y += this.vy;
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-      }
-      draw() { ctx.fillStyle = 'rgba(16, 185, 129, 0.65)'; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
+    <div class="card tilt" data-cat="sys">
+      <div class="ctop">
+        <span class="pill pk">CORE SYSTEMS</span>
+        <a href="https://github.com/Yashraj5285/Programming" target="_blank" class="ext">Code ↗</a>
+      </div>
+      <h3>Programming &amp; Algorithms</h3>
+      <p>A structured repository tracking foundational problem-solving, data structures, and core programming implementations written in C.</p>
+      <div class="tags"><span>C</span><span>Algorithms</span><span>Git</span></div>
+    </div>
+
+    <div class="card tilt" data-cat="ai">
+      <div class="ctop">
+        <span class="pill am">ACTIVE MISSION</span>
+        <span class="ext">2026–27</span>
+      </div>
+      <h3>Data Analytics &amp; Web Lab</h3>
+      <p>Exploring exploratory data analysis (EDA), Python visualization pipelines, and modern interactive web interfaces at Techno India University.</p>
+      <div class="tags"><span>Python</span><span>Data Analytics</span><span>JavaScript</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap sec">
+  <div class="tag">// THE SKILL MATRIX</div><h2>Tech Stack &amp; Arsenal.</h2>
+  <div class="grid">
+    <div class="card"><h4>01. LANGUAGES</h4><ul><li>▹ Python</li><li>▹ C Programming</li><li>▹ HTML5 &amp; Modern CSS</li></ul></div>
+    <div class="card"><h4 style="color:#ff7eb6">02. AI &amp; ANALYTICS</h4><ul><li>▹ Google Gemini API</li><li>▹ Streamlit Web Apps</li><li>▹ Data Analytics Fundamentals</li></ul></div>
+    <div class="card"><h4 style="color:#fee440">03. WORKFLOW &amp; TOOLS</h4><ul><li>▹ Git &amp; GitHub</li><li>▹ VS Code &amp; Linux CLI</li><li>▹ Prompt Engineering</li></ul></div>
+  </div>
+</section>
+
+<footer id="contact" class="wrap sec">
+  <div class="cta">
+    <div class="tag">// OPEN CHANNEL</div>
+    <h2>Let us build something extraordinary.</h2>
+    <p>Open to internships, hackathon teams, and software or data analytics collaborations. Drop a note—I usually reply within a day.</p>
+    <div class="btns">
+      <a id="mailbtn" href="mailto:yashraj5285ssp@gmail.com" class="btn1">yashraj5285ssp@gmail.com</a>
+      <a href="https://github.com/Yashraj5285" target="_blank" class="btn2">GitHub</a>
+      <a href="https://www.linkedin.com/in/yash-raj-80855840b" target="_blank" class="btn2">LinkedIn</a>
+      <a href="https://www.instagram.com/ahoy_fellas.85" target="_blank" class="btn2">Instagram</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 Yash Raj • Kolkata, India • Vibrant Cyber Edition</div>
+</footer>
+
+<div id="mod" class="modal hide">
+  <div class="tbox">
+    <div class="tbar"><span>YASH_TERMINAL // Type 'help'</span><button onclick="tog()">ESC</button></div>
+    <div id="tout" class="tbody"><div class="c1">System ready. Commands: whoami, education, projects, skills, contact, clear</div></div>
+    <div class="tprompt"><span class="c1">guest@yashraj:~$</span><input id="tin" type="text" placeholder="type a command..." autocomplete="off"></div>
+  </div>
+</div>
+
+<script>
+// Multicolor Neon Particle Constellation
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+let pts=[],ms={x:null,y:null};
+const colors=["#00f5d4","#ff2a85","#9b5de5","#fee440"];
+function rsz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",rsz);rsz();
+addEventListener("mousemove",e=>{ms.x=e.clientX;ms.y=e.clientY});
+for(let i=0;i<70;i++)pts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,s:Math.random()*2.2+1,c:colors[i%colors.length]});
+function anim(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(let i=0;i<pts.length;i++){
+    let p=pts[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+    ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();
+    for(let j=i;j<pts.length;j++){
+      let d=Math.hypot(p.x-pts[j].x,p.y-pts[j].y);
+      if(d<115){ctx.strokeStyle="rgba(155,93,229,"+(0.22-d/550)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}
     }
-    for (let i = 0; i < 65; i++) particles.push(new Particle());
-    function loop() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update(); particles[i].draw();
-        for (let j = i; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 120) {
-            ctx.strokeStyle = 'rgba(16, 185, 129,' + (0.16 - d / 750) + ')';
-            ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
-          }
-        }
-        if (mouse.x) {
-          const dx = particles[i].x - mouse.x, dy = particles[i].y - mouse.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 150) {
-            ctx.strokeStyle = 'rgba(6, 182, 212,' + (0.4 - d / 380) + ')';
-            ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(loop);
+    if(ms.x){
+      let d=Math.hypot(p.x-ms.x,p.y-ms.y);
+      if(d<155){ctx.strokeStyle="rgba(0,245,212,"+(0.48-d/330)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(ms.x,ms.y);ctx.stroke()}
     }
-    loop();
+  }
+  requestAnimationFrame(anim);
+}anim();
 
-    const typedEl = document.getElementById('typed-role');
-    const roles = ["Software Development & AI Applications.", "Data Analytics & Python Systems.", "Intelligent LLM & Web Tools."];
-    let rIdx = 0, cIdx = 0, del = false;
-    function typeLoop() {
-      const w = roles[rIdx];
-      typedEl.textContent = del ? w.slice(0, cIdx--) : w.slice(0, cIdx++);
-      let sp = del ? 40 : 75;
-      if (!del && cIdx > w.length) { sp = 1600; del = true; }
-      else if (del && cIdx < 0) { del = false; rIdx = (rIdx + 1) % roles.length; cIdx = 0; sp = 350; }
-      setTimeout(typeLoop, sp);
-    }
-    typeLoop();
+// Typing Effect
+const tel=document.getElementById("typed"),rls=["Vibrant AI & Web Systems.","Data Analytics & Python Pipelines.","Intelligent LLM Applications."];
+let ri=0,ci=0,dl=0;
+function typ(){
+  let w=rls[ri];tel.textContent=dl?w.slice(0,ci--):w.slice(0,ci++);
+  let sp=dl?38:70;
+  if(!dl&&ci>w.length){sp=1500;dl=1}else if(dl&&ci<0){dl=0;ri=(ri+1)%rls.length;ci=0;sp=300}
+  setTimeout(typ,sp);
+}typ();
 
-    document.querySelectorAll('.tilt-card').forEach(c => {
-      c.addEventListener('mousemove', e => {
-        const r = c.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        c.style.transform = 'perspective(900px) rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg) scale(1.02)';
-      });
-      c.addEventListener('mouseleave', () => c.style.transform = 'perspective(900px) rotateY(0) rotateX(0) scale(1)');
-    });
-
-    const modal = document.getElementById('terminalModal'), input = document.getElementById('terminalInput'), out = document.getElementById('terminalOutput');
-    function toggleTerminal() { modal.classList.toggle('hidden'); if (!modal.classList.contains('hidden')) input.focus(); }
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleTerminal(); }
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) toggleTerminal();
-    });
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        const cmd = input.value.trim().toLowerCase(); input.value = ''; if (!cmd) return;
-        out.innerHTML += '<div style="color:#9ca3af">&gt; ' + cmd + '</div>';
-        const map = {
-          help: "Commands: whoami | education | projects | skills | contact | clear",
-          whoami: "Yash Raj — B.Tech CSE Student at Techno India University, building AI & Software tools.",
-          education: "B.Tech CSE (2026–2030) @ Techno India University, Kolkata | PCMB Graduate.",
-          projects: "1. Lore-Guard (AI Screenplay Co-Writer) | 2. Programming (C & Algorithms)",
-~skills: "Python, C, HTML/CSS, JavaScript, Streamlit, Gemini API, Data Analytics.",
-contact: "Email: yashraj5285ssp@gmail.com | GitHub: @Yashraj5285"
-};
-if (cmd === 'clear') out.innerHTML = '';
-else out.innerHTML += '' + (map[cmd] || "Unknown command. Type 'help'.") + '';
-out.scrollTop = out.scrollHeight;
-}
+// 3D Card Tilt
+document.querySelectorAll(".tilt").forEach(c=>{
+  c.addEventListener("mousemove",e=>{
+    let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform="perspective(900px) rotateY("+(x*12)+"deg) rotateX("+(-y*12)+"deg) scale(1.02)";
+  });
+  c.addEventListener("mouseleave",()=>c.style.transform="perspective(900px) rotateY(0) rotateX(0) scale(1)");
 });
 
-
-
-<style>
-.ripple {
-  position: fixed;
-  border: 2px solid #10b981;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 99;
-  animation: rip 0.7s ease-out forwards;
-}
-@keyframes rip {
-  0% { width: 0; height: 0; opacity: 0.9; }
-  100% { width: 140px; height: 140px; opacity: 0; }
-}
-.clock-pill {
-  font-family: monospace;
-  font-size: 12px;
-  color: #06b6d4;
-  background: rgba(6, 182, 212, 0.1);
-  padding: 4px 9px;
-  border-radius: 6px;
-  border: 1px solid rgba(6, 182, 212, 0.25);
-}
-</style>
-<script>
-// 1. Live Kolkata IST Clock in Navbar
-const navBox = document.querySelector('.links, .nav-links');
-if (navBox) {
-  const clk = document.createElement('span');
-  clk.className = 'clock-pill';
-  navBox.prepend(clk);
-  setInterval(() => {
-    clk.textContent = 'IST ' + new Date().toLocaleTimeString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour12: false
-    });
-  }, 1000);
+// Filter Cards
+function flt(cat){
+  document.querySelectorAll("#builds .card").forEach(c=>{
+    c.style.display=(cat==="all"||c.dataset.cat===cat)?"block":"none";
+  });
 }
 
-// 2. Interactive Cyber Click Shockwave
-document.addEventListener('click', e => {
-  const r = document.createElement('div');
-  r.className = 'ripple';
-  r.style.left = e.clientX + 'px';
-  r.style.top = e.clientY + 'px';
-  document.body.appendChild(r);
-  setTimeout(() => r.remove(), 700);
+// Live IST Clock + GitHub Repo Counter + Copy Email
+setInterval(()=>{
+  document.getElementById("ist").textContent="IST "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour12:false});
+},1000);
+fetch("https://api.github.com/users/Yashraj5285").then(r=>r.json()).then(d=>{
+  if(d.public_repos)document.getElementById("gh-repos").textContent=String(d.public_repos).padStart(2,"0");
+}).catch(()=>{});
+document.getElementById("mailbtn").addEventListener("click",e=>{
+  e.preventDefault();navigator.clipboard.writeText("yashraj5285ssp@gmail.com");
+  e.target.textContent="Copied Email ✓";setTimeout(()=>e.target.textContent="yashraj5285ssp@gmail.com",2000);
+});
+
+// Terminal Modal
+const mod=document.getElementById("mod"),tin=document.getElementById("tin"),tout=document.getElementById("tout");
+function tog(){mod.classList.toggle("hide");if(!mod.classList.contains("hide"))tin.focus()}
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();tog()}if(e.key==="Escape"&&!mod.classList.contains("hide"))tog()});
+tin.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    let c=tin.value.trim().toLowerCase();tin.value="";if(!c)return;
+    tout.innerHTML+="<div style=color:#b8b5d0>&gt; "+c+"</div>";
+    const m={
+      help:"Commands: whoami | education | projects | skills | contact | clear",
+      whoami:"Yash Raj — B.Tech CSE Student at Techno India University, building vibrant AI & Software tools.",
+      education:"B.Tech CSE (2026–2030) @ Techno India University, Kolkata | PCMB Graduate.",
+      projects:"1. LoreGuard AI (Screenplay Co-Writer) | 2. Programming (C & Algorithms)",
+      skills:"Python, C, HTML/CSS, JavaScript, Streamlit, Gemini API, Data Analytics.",
+      contact:"Email: yashraj5285ssp@gmail.com | GitHub: @Yashraj5285"
+    };
+    if(c==="clear")tout.innerHTML="";
+    else tout.innerHTML+="<div class=c1>"+(m[c]||"Unknown command. Type 'help'.")+"</div>";
+    tout.scrollTop=tout.scrollHeight;
+  }
 });
 </script>
-<script>
-// 3. Live GitHub Repo Counter
-const apiHost = "https://github.com/Yashraj5285/Programming/Yashraj5285/Lore-Guard";
-const ghUser = "Yashraj5285";
-fetch("https://" + apiHost + "/users/" + ghUser)
-  .then(res => res.json())
-  .then(data => {
-    const statEl = document.querySelector('.snum, .stat-num');
-    if (statEl && data.public_repos) {
-      statEl.textContent = String(data.public_repos).padStart(2, '0');
-    }
-  }).catch(() => {});
-
-// 4. One-Click Copy Email Button
-const emailBtn = document.querySelector('a[href^="mailto:"]');
-if (emailBtn) {
-  emailBtn.addEventListener('click', e => {
-    e.preventDefault();
-    navigator.clipboard.writeText('yashraj5285ssp@gmail.com');
-    const oldText = emailBtn.textContent;
-    emailBtn.textContent = 'Copied to Clipboard ✓';
-    setTimeout(() => { emailBtn.textContent = oldText; }, 2000);
-  });
-}
-</script>
-<script>
-function filterCards(cat) {
-  document.querySelectorAll('#builds .card').forEach(card => {
-    const h3 = card.querySelector('h3');
-    const c = h3 ? h3.getAttribute('data-cat') : 'all';
-    card.style.display = (cat === 'all' || c === cat) ? 'block' : 'none';
-  });
-}
-</script>
+</body>
+</html>
