@@ -436,3 +436,28 @@ document.querySelectorAll("a, button, .card, input").forEach(el => {
   * { cursor: auto !important; }
 }
 </style>
+<style>
+.mob-dock { display: none; }
+@media (max-width: 680px) {
+  body { padding-bottom: 68px; }
+  .mob-dock {
+    display: flex; justify-content: space-around; align-items: center;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 58px;
+    background: rgba(4, 7, 6, 0.94); backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(16, 185, 129, 0.35); z-index: 45;
+  }
+  .mob-dock a, .mob-dock button {
+    background: none; border: none; color: #94a3b8;
+    font-family: monospace; font-size: 11px; font-weight: 700;
+    text-decoration: none; padding: 8px 10px;
+  }
+  .mob-dock a:active, .mob-dock button:active { color: #10b981; }
+}
+</style>
+<div class="mob-dock">
+  <a href="#ethos">ETHOS</a>
+  <a href="#builds">OPS</a>
+  <a href="#skills">ARSENAL</a>
+  <a href="#contact">COMMS</a>
+  <button onclick="tog()" style="color:#10b981">[ CLI ]</button>
+</div>
