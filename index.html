@@ -420,3 +420,19 @@ document.querySelectorAll("a, button, .card, input").forEach(el => {
   el.addEventListener("mouseleave", () => ret && ret.classList.remove("locked"));
 });
 </script>
+<style>
+@media (max-width: 680px) {
+  .links a, .hud-tag { display: none; }
+  .nav-in { height: 58px; }
+  .brand { font-size: 12px; letter-spacing: 0.5px; }
+  .hero { padding: 54px 18px 40px; }
+  .btns a, .btns button { width: 100%; text-align: center; justify-content: center; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid { grid-template-columns: 1fr; }
+  .sec { padding: 48px 18px; }
+}
+@media (pointer: coarse) {
+  #hud-dot, #hud-reticle { display: none !important; }
+  * { cursor: auto !important; }
+}
+</style>
